@@ -7,14 +7,14 @@
   <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
   <title>研究合作｜塔聚科技</title>
-  <meta name="description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。">
+  <meta name="description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。已有研究涵盖加密流量表征、数据集审计、端侧计算和开放世界识别。">
   <link rel="canonical" href="https://tajuren.cn/research/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="塔聚科技">
   <meta property="og:title" content="研究合作｜塔聚科技">
-  <meta property="og:description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。">
+  <meta property="og:description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。已有研究涵盖加密流量表征、数据集审计、端侧计算和开放世界识别。">
   <meta property="og:url" content="https://tajuren.cn/research/">
   <meta property="og:image" content="https://tajuren.cn/assets/share-mesh.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
   <meta property="og:image:alt" content="塔聚科技 · MESH 网络研究组">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/research.css">
   <script src="/assets/site.js" defer></script>
 
 </head>
@@ -109,10 +110,55 @@
       <p>设备在不同接入网络和通信标准之间切换时，如何保持身份可信，让原有的访问权限与数据保护要求持续有效？</p>
     </div>
   </div>
-      <div class="actions"><a class="button primary" href="/contact/?topic=research"><svg viewBox="0 0 24 24" class="icon icon-mail" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="2.5"/><path d="m3.4 6 7.2 5.5a2.3 2.3 0 0 0 2.8 0L20.6 6"/></svg>发起研究交流</a></div>
+      <div class="actions">
+        <a class="button primary" href="/contact/?topic=research"><svg viewBox="0 0 24 24" class="icon icon-mail" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="2.5"/><path d="m3.4 6 7.2 5.5a2.3 2.3 0 0 0 2.8 0L20.6 6"/></svg>发起研究交流</a>
+        <a class="button ghost" href="#research-blog">已有研究<svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      </div>
     </div>
   </section>
-  <section class="block">
+  <section class="block" id="research-blog" aria-labelledby="research-heading">
+    <div class="shell">
+      <div class="section-heading">
+        <span class="label" aria-hidden="true" lang="en">Research Blog</span>
+        <h2 id="research-heading">已有研究</h2>
+      </div>
+      <div class="project-grid research-feed">
+        <article>
+          <a href="/research/prototab/" aria-labelledby="prototab-title">
+            <img src="/research/prototab/figure.svg" alt="" width="800" height="360" loading="lazy">
+            <div class="research-meta"><span lang="en">ProtoTab</span>流量表征</div>
+            <h3 id="prototab-title">把加密流量写成一张表</h3>
+            <p>看不到通信内容，模型还能从哪里辨认应用？ProtoTab 用一行记录一个数据包，用一列追踪同一个协议字段。</p>
+          </a>
+        </article>
+        <article>
+          <a href="/research/sok/" aria-labelledby="sok-title">
+            <img src="/research/sok/figure.svg" alt="" width="800" height="360" loading="lazy">
+            <div class="research-meta"><span lang="en">SoK</span>数据集审计</div>
+            <h3 id="sok-title">一条网络流的标签从哪里来？</h3>
+            <p>一次网页访问能产生许多连接。对 13 个公开数据集的审计揭示了标注和筛选如何影响模型得分。</p>
+          </a>
+        </article>
+        <article>
+          <a href="/research/prototab-edge/" aria-labelledby="prototab-edge-title">
+            <img src="/research/prototab-edge/figure.svg" alt="" width="800" height="360" loading="lazy">
+            <div class="research-meta"><span lang="en">ProtoTab-Edge</span>端侧计算</div>
+            <h3 id="prototab-edge-title">手机上的流量分类，何时用 CPU 更快？</h3>
+            <p>在 iPhone 16 Pro 上，单条流交给 CPU 的推理延迟更低。如果有 16 条流同时就绪，异构计算能更快完成整批推理。</p>
+          </a>
+        </article>
+        <article>
+          <a href="/research/biproto/" aria-labelledby="biproto-title">
+            <img src="/research/biproto/figure.svg" alt="" width="800" height="360" loading="lazy">
+            <div class="research-meta"><span lang="en">BiProto</span>开放世界识别</div>
+            <h3 id="biproto-title">一条流，为什么会有多个候选应用？</h3>
+            <p>两个应用接入同一个第三方服务，单看一条流，有时很难分清它来自哪一个。BiProto 让模型在这种情况下给出一组有依据的候选应用。</p>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="block soft">
     <div class="shell">
       <div class="section-heading"><span class="label" aria-hidden="true" lang="en">Research Areas</span><h2>一次视频通话中的四个问题</h2></div>
       <div class="research-list">
