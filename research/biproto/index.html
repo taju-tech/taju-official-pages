@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041728">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <title>一条流，为什么会有多个候选应用？｜BiProto｜塔聚科技</title>
+  <meta name="description" content="两个应用接入同一个第三方服务，单看一条流，有时很难分清它来自哪一个。BiProto 让模型在这种情况下给出一组有依据的候选应用。">
+  <link rel="canonical" href="https://tajuren.cn/research/biproto/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="塔聚科技">
+  <meta property="og:title" content="一条流，为什么会有多个候选应用？｜BiProto｜塔聚科技">
+  <meta property="og:description" content="两个应用接入同一个第三方服务，单看一条流，有时很难分清它来自哪一个。BiProto 让模型在这种情况下给出一组有依据的候选应用。">
+  <meta property="og:url" content="https://tajuren.cn/research/biproto/">
+  <meta property="og:image" content="https://tajuren.cn/assets/share-mesh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="塔聚科技 · MESH 网络研究组">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/research.css">
+  <script src="/assets/site.js" defer></script>
+
+</head>
+<body class="route-research-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell bar">
+        <a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a>
+        <nav aria-label="主导航" class="desktop-nav"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a></nav>
+        <a href="/contact/" class="nav-contact">联系合作</a>
+        <details class="mobile-nav">
+          <summary aria-label="导航菜单"><svg viewBox="0 0 24 24" class="icon icon-menu" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg viewBox="0 0 24 24" class="icon icon-close" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></summary>
+          <nav aria-label="移动导航" class="mobile-panel"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a><a href="/contact/" class="">联系合作</a><a href="/join/" class="">开源实践与实习</a></nav>
+        </details>
+      </div>
+    </header>
+  <main id="main" tabindex="-1">
+    <article class="shell reading research-post">
+      <header>
+        <div class="post-trail">
+          <a href="/research/#research-blog"><span aria-hidden="true">← </span>已有研究</a>
+          <div class="research-meta"><span lang="en">BiProto</span>开放世界识别</div>
+        </div>
+        <h1>一条流，为什么会有多个候选应用？</h1>
+        <p>两个应用接入同一个第三方服务，单看一条流，有时很难分清它来自哪一个。BiProto 让模型在这种情况下给出一组有依据的候选应用。</p>
+      </header>
+      <figure>
+        <img src="/research/biproto/figure.svg" width="800" height="360" alt="二部图中，一个应用可以连接多个模式，两个应用也可以连接同一个高亮的共享模式。">
+        <figcaption>左侧是应用，右侧是流量模式。高亮的两条边把同一个模式关联到两个应用。</figcaption>
+      </figure>
+      <section>
+        <h2>一条连接能告诉我们多少？</h2>
+        <p>两个不同的网站可能使用同一套访问统计服务。用户无论打开哪一个，浏览器都会向同一家服务商发送格式相近的请求。只看这条加密连接，分类模型可能很熟悉这种行为，却缺少判断用户访问了哪个网站的线索。</p>
+        <p>如果要求模型一定选出一个网站，它就得在几个合理答案之间做取舍。如果把这条连接归为未知，又会丢掉模型已经认出的信息。</p>
+      </section>
+      <section>
+        <h2>把应用和流量模式分开表示</h2>
+        <p>BiProto 用一张二部图描述两者的关系。图的一侧是应用类别，另一侧是代表典型流量模式的原型。一个应用可以连接多个原型，同一个原型也可以由多个应用共享。</p>
+        <p>当一条流匹配到某个应用独有的原型，模型就给出这个应用。匹配到共享原型时，模型沿图上的边列出候选应用。与已知原型都不够相似时，模型才把它标为未知。</p>
+      </section>
+      <section>
+        <h2>模型找到了真正的共享服务吗？</h2>
+        <p>研究在 VisitTrace 上做了一次事后核对。先让模型仅凭网络侧信息做出判断，再用没有参与训练和推理的浏览器记录，追查这些连接访问了哪些服务。</p>
+        <p>在指向共享原型的 291 条评测记录中，289 条可以找到多个网站访问同一服务域名的独立证据。这项核对检验的是模型能否找出值得保留多个候选的情形。至于具体是哪一个网站触发了连接，仍需要更多上下文。</p>
+      </section>
+      <footer class="research-source">
+        <h2>论文信息</h2>
+        <cite lang="en">Many Labels, Shared Modes: Bipartite Prototype Learning for Open-World Encrypted Traffic Classification</cite>
+        <p lang="en">Sizhe Huang, Jiuhe Chen, Shujie Yang, Detong Kong, Zan Zhou, Xiangliang Ma, Changqiao Xu</p>
+        <div>
+          <span>研究手稿</span>
+        </div>
+      </footer>
+      <nav class="post-navigation" aria-label="研究文章导航">
+        <a href="/research/#research-blog"><span aria-hidden="true">← </span>全部研究</a>
+        <a href="/research/prototab/">延伸阅读 · 把加密流量写成一张表<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a><p>让技术，连接真实世界。</p></div>
+        <nav class="footlinks" aria-label="页脚导航">
+          <div><a href="/business/">产品与业务</a><a href="/research/">研究合作</a><a href="/about/">关于塔聚</a></div>
+          <div><a href="/contact/">联系合作</a><a href="/join/">开源实践与实习</a><a href="/privacy/">隐私说明</a></div>
+        </nav>
+        <div class="footer-contact">
+          <p>公司邮箱</p><div class="address"><a href="mailto:contact@tajuren.cn">contact@tajuren.cn</a><span class="copy-group compact"><button hidden type="button" data-copy="contact@tajuren.cn" class="copy-trigger" aria-label="复制邮箱"><svg viewBox="0 0 24 24" class="icon icon-copy" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.3"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5a2 2 0 0 0-2 2v8.8a1.7 1.7 0 0 0 1.7 1.7H5"/></svg><svg viewBox="0 0 24 24" class="icon icon-check" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg></button><span class="copy-result" role="status"></span></span></div>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 北京塔聚科技有限责任公司</span>
+
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

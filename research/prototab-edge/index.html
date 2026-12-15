@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041728">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <title>手机上的流量分类，何时用 CPU 更快？｜ProtoTab-Edge｜塔聚科技</title>
+  <meta name="description" content="在 iPhone 16 Pro 上，单条流交给 CPU 的推理延迟更低。如果有 16 条流同时就绪，异构计算能更快完成整批推理。">
+  <link rel="canonical" href="https://tajuren.cn/research/prototab-edge/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="塔聚科技">
+  <meta property="og:title" content="手机上的流量分类，何时用 CPU 更快？｜ProtoTab-Edge｜塔聚科技">
+  <meta property="og:description" content="在 iPhone 16 Pro 上，单条流交给 CPU 的推理延迟更低。如果有 16 条流同时就绪，异构计算能更快完成整批推理。">
+  <meta property="og:url" content="https://tajuren.cn/research/prototab-edge/">
+  <meta property="og:image" content="https://tajuren.cn/assets/share-mesh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="塔聚科技 · MESH 网络研究组">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/research.css">
+  <script src="/assets/site.js" defer></script>
+
+</head>
+<body class="route-research-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell bar">
+        <a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a>
+        <nav aria-label="主导航" class="desktop-nav"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a></nav>
+        <a href="/contact/" class="nav-contact">联系合作</a>
+        <details class="mobile-nav">
+          <summary aria-label="导航菜单"><svg viewBox="0 0 24 24" class="icon icon-menu" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg viewBox="0 0 24 24" class="icon icon-close" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></summary>
+          <nav aria-label="移动导航" class="mobile-panel"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a><a href="/contact/" class="">联系合作</a><a href="/join/" class="">开源实践与实习</a></nav>
+        </details>
+      </div>
+    </header>
+  <main id="main" tabindex="-1">
+    <article class="shell reading research-post">
+      <header>
+        <div class="post-trail">
+          <a href="/research/#research-blog"><span aria-hidden="true">← </span>已有研究</a>
+          <div class="research-meta"><span lang="en">ProtoTab-Edge</span>端侧计算</div>
+        </div>
+        <h1>手机上的流量分类，何时用 CPU 更快？</h1>
+        <p>在 iPhone 16 Pro 上，单条流交给 CPU 的推理延迟更低。如果有 16 条流同时就绪，异构计算能更快完成整批推理。</p>
+      </header>
+      <figure>
+        <img src="/research/prototab-edge/figure.svg" width="800" height="360" alt="iPhone 16 Pro 上，批量为 1 时 CPU 延迟更低，批量为 8 和 16 时异构计算延迟更低。">
+        <figcaption>iPhone 16 Pro 上不同批量的整批推理延迟中位数，单位为微秒。每组左侧为仅用 CPU，右侧为系统调度异构计算。</figcaption>
+      </figure>
+      <section>
+        <h2>手机有时只等来一条流</h2>
+        <p>个人热点刚连上一台设备时，可能只有一条流需要识别。打开一个复杂网页时，多条连接可能几乎同时就绪。这两个场景给手机留下的调度空间很不一样。</p>
+        <p>单次计算足够小时，把任务交给另一块计算单元所需的调度与同步时间，可能抵消计算提速带来的收益。多条流同时就绪时，同样的开销就能由一批任务分摊。</p>
+      </section>
+      <section>
+        <h2>把注意力留给数据包之间的变化</h2>
+        <p>ProtoTab-Edge 利用了协议表格两个方向的差异。每一列代表哪个字段，可以事先确定。哪些数据包之间有联系，却要看到这段流量之后才能判断。</p>
+        <p>模型用分解投影组合一个包内的字段，给不同字段保留各自的表示空间，再沿时间顺序计算包与包之间的注意力。整个模型有 176 万个参数，每条流的计算量为 0.069 GFLOPs。</p>
+      </section>
+      <section>
+        <h2>先看有多少条流已经就绪</h2>
+        <p>在 iPhone 16 Pro 上，一次处理一条流时，纯 CPU 推理的延迟中位数为 <strong>134 微秒</strong>，允许系统调度异构计算时为 269.4 微秒。批量为 8 时，后者已经更快。批量为 16 时，两者完成整批推理分别需要 1,060.2 和 623 微秒。</p>
+        <p>这些时间只计算模型推理，未计入采集数据包和排队等待的时间。对一条已经就绪的流来说，为了凑满一批而多等的时间，也要计入它真正经历的延迟。</p>
+      </section>
+      <footer class="research-source">
+        <h2>论文信息</h2>
+        <cite lang="en">ProtoTab-Edge: Subspace-Preserving Protocol-Native Tabular Learning for On-Device Encrypted Traffic Classification</cite>
+        <p lang="en">Sizhe Huang, Shujie Yang, Zan Zhou, Lin Yan, Zitong Li, Xiangliang Ma, Changqiao Xu</p>
+        <div>
+          <span>研究手稿</span>
+        </div>
+      </footer>
+      <nav class="post-navigation" aria-label="研究文章导航">
+        <a href="/research/#research-blog"><span aria-hidden="true">← </span>全部研究</a>
+        <a href="/research/biproto/">延伸阅读 · 一条流，为什么会有多个候选应用？<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a><p>让技术，连接真实世界。</p></div>
+        <nav class="footlinks" aria-label="页脚导航">
+          <div><a href="/business/">产品与业务</a><a href="/research/">研究合作</a><a href="/about/">关于塔聚</a></div>
+          <div><a href="/contact/">联系合作</a><a href="/join/">开源实践与实习</a><a href="/privacy/">隐私说明</a></div>
+        </nav>
+        <div class="footer-contact">
+          <p>公司邮箱</p><div class="address"><a href="mailto:contact@tajuren.cn">contact@tajuren.cn</a><span class="copy-group compact"><button hidden type="button" data-copy="contact@tajuren.cn" class="copy-trigger" aria-label="复制邮箱"><svg viewBox="0 0 24 24" class="icon icon-copy" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.3"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5a2 2 0 0 0-2 2v8.8a1.7 1.7 0 0 0 1.7 1.7H5"/></svg><svg viewBox="0 0 24 24" class="icon icon-check" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg></button><span class="copy-result" role="status"></span></span></div>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 北京塔聚科技有限责任公司</span>
+
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

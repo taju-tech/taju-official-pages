@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041728">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <title>把加密流量写成一张表｜ProtoTab｜塔聚科技</title>
+  <meta name="description" content="看不到通信内容，模型还能从哪里辨认应用？ProtoTab 用一行记录一个数据包，用一列追踪同一个协议字段。">
+  <link rel="canonical" href="https://tajuren.cn/research/prototab/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="塔聚科技">
+  <meta property="og:title" content="把加密流量写成一张表｜ProtoTab｜塔聚科技">
+  <meta property="og:description" content="看不到通信内容，模型还能从哪里辨认应用？ProtoTab 用一行记录一个数据包，用一列追踪同一个协议字段。">
+  <meta property="og:url" content="https://tajuren.cn/research/prototab/">
+  <meta property="og:image" content="https://tajuren.cn/assets/share-mesh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="塔聚科技 · MESH 网络研究组">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/research.css">
+  <script src="/assets/site.js" defer></script>
+
+</head>
+<body class="route-research-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell bar">
+        <a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a>
+        <nav aria-label="主导航" class="desktop-nav"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a></nav>
+        <a href="/contact/" class="nav-contact">联系合作</a>
+        <details class="mobile-nav">
+          <summary aria-label="导航菜单"><svg viewBox="0 0 24 24" class="icon icon-menu" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg viewBox="0 0 24 24" class="icon icon-close" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></summary>
+          <nav aria-label="移动导航" class="mobile-panel"><a href="/" class="">首页</a><a href="/business/" class="">产品与业务</a><a href="/research/" class="" aria-current="location">研究合作</a><a href="/about/" class="">关于塔聚</a><a href="/contact/" class="">联系合作</a><a href="/join/" class="">开源实践与实习</a></nav>
+        </details>
+      </div>
+    </header>
+  <main id="main" tabindex="-1">
+    <article class="shell reading research-post">
+      <header>
+        <div class="post-trail">
+          <a href="/research/#research-blog"><span aria-hidden="true">← </span>已有研究</a>
+          <div class="research-meta"><span lang="en">ProtoTab</span>流量表征</div>
+        </div>
+        <h1>把加密流量写成一张表</h1>
+        <p>看不到通信内容，模型还能从哪里辨认应用？ProtoTab 用一行记录一个数据包，用一列追踪同一个协议字段。</p>
+      </header>
+      <figure>
+        <img src="/research/prototab/figure.svg" width="800" height="360" alt="时间轴上的六个数据包依次展开成六行，同行横向对齐各个协议字段。">
+        <figcaption>左侧的点表示数据包到达的时刻。沿行看，同一个包里的字段相互关联。沿列看，同一字段随时间变化。</figcaption>
+      </figure>
+      <section>
+        <h2>同一个数，放在哪一列很重要</h2>
+        <p>一段传输中连续出现了两个 64。一个可能表示数据包的长度，另一个可能是 IP 头里的生存时间。熟悉协议的人知道该怎么读这两个数，因为他们知道字段的边界和含义。</p>
+        <p>把包头串成一长串字节后，模型就得自己从位置和上下文里摸索这些规律。即使学会了分辨字段，它还要知道前后两个数据包隔了多久。把一段传输暂停半秒，字节顺序可以完全不变。</p>
+      </section>
+      <section>
+        <h2>沿两个方向读一条流</h2>
+        <p>ProtoTab 按到达顺序把数据包排成行，再把协议字段对齐到固定的列。每列有各自的数值映射，模型可以区分不同字段里相同的数。数据包之间的到达间隔也随序列一起保留。</p>
+        <p>横向看，模型学习一个包里哪些字段经常一起出现。纵向看，模型追踪一连串包的变化，例如一组小包之后，反向传输的大包是紧接着到来，还是分几次出现。</p>
+      </section>
+      <section>
+        <h2>给模型相同的信息，再比较结果</h2>
+        <p>实验排除了载荷和直接暴露端点身份的字段，并让四种字节序列模型和 ProtoTab 使用相同的原始无标签语料。微调后，ProtoTab 在四个基准上的宏平均 F1 分数均高于这四种模型。</p>
+        <p>以 CipherSpectrum 为例，表现最好的同语料字节模型得分为 62.56%，ProtoTab 达到 89.3%。即使跳过预训练，保留字段与时序结构的模型仍达到 81.7%。这说明仅靠预训练的收益，解释不了两者之间的差距。</p>
+      </section>
+      <footer class="research-source">
+        <h2>论文信息</h2>
+        <cite lang="en">ProtoTab: Protocol-Native Tabular Representation Learning for Encrypted Traffic Classification</cite>
+        <p lang="en">Sizhe Huang, Shujie Yang, Zan Zhou, Lin Yan, Zitong Li, Changqiao Xu</p>
+        <div>
+          <span>IEEE INFOCOM 2027 已录用</span>
+          <a class="text-link" href="https://arxiv.org/abs/2603.10051">arXiv 预印本 <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+      <nav class="post-navigation" aria-label="研究文章导航">
+        <a href="/research/#research-blog"><span aria-hidden="true">← </span>全部研究</a>
+        <a href="/research/sok/">延伸阅读 · 一条网络流的标签从哪里来？<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="/" aria-label="塔聚科技首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" aria-hidden="true" class="brand-symbol">
+  <path fill="#91F5F0" d="m24 1 13.1 7.2L24 15.5 10.9 8.2z"/>
+  <path fill="#54E2D7" d="m10.1 13.6 13.9 7.7v7.2L3.7 17.3z"/>
+  <path fill="#1ABEC7" d="M37.9 13.6 24 21.3v7.2l20.3-11.2z"/>
+  <path fill="#5EE8DB" d="m7.7 25.2 16.3 9v8.7L.1 29.6z"/>
+  <path fill="#18B8C1" d="m40.3 25.2-16.3 9v8.7l23.9-13.3z"/>
+</svg><span>塔聚科技</span></a><p>让技术，连接真实世界。</p></div>
+        <nav class="footlinks" aria-label="页脚导航">
+          <div><a href="/business/">产品与业务</a><a href="/research/">研究合作</a><a href="/about/">关于塔聚</a></div>
+          <div><a href="/contact/">联系合作</a><a href="/join/">开源实践与实习</a><a href="/privacy/">隐私说明</a></div>
+        </nav>
+        <div class="footer-contact">
+          <p>公司邮箱</p><div class="address"><a href="mailto:contact@tajuren.cn">contact@tajuren.cn</a><span class="copy-group compact"><button hidden type="button" data-copy="contact@tajuren.cn" class="copy-trigger" aria-label="复制邮箱"><svg viewBox="0 0 24 24" class="icon icon-copy" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.3"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5a2 2 0 0 0-2 2v8.8a1.7 1.7 0 0 0 1.7 1.7H5"/></svg><svg viewBox="0 0 24 24" class="icon icon-check" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg></button><span class="copy-result" role="status"></span></span></div>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 北京塔聚科技有限责任公司</span>
+
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

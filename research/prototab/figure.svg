@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 360" width="800" height="360" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="46%" r="78%">
+      <stop stop-color="#0a4a63"/><stop offset="1" stop-color="#05182f"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.1" fill="#cbf8ff" opacity=".16"/>
+    </pattern>
+    <linearGradient id="cell" x2="0" y2="1">
+      <stop stop-color="#60def5"/><stop offset="1" stop-color="#278bb1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#bg)"/>
+  <rect width="800" height="360" fill="url(#dots)"/>
+  <path d="M104 0V360" stroke="#86fff1" opacity=".5" stroke-width="1.5"/>
+  <g>
+    <path d="M104 52H142C208 52 220 75 295 75H716" stroke="#64dcd4" stroke-width="1.5" opacity=".6"/>
+    <circle cx="104" cy="52" r="6" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M104 79H142C208 79 220 117 295 117H716" stroke="#64dcd4" stroke-width="1.5" opacity=".6"/>
+    <circle cx="104" cy="79" r="6" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M104 149H142C208 149 220 159 295 159H716" stroke="#aaffee" stroke-width="3"/>
+    <circle cx="104" cy="149" r="9" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M104 172H142C208 172 220 201 295 201H716" stroke="#64dcd4" stroke-width="1.5" opacity=".6"/>
+    <circle cx="104" cy="172" r="6" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M104 208H142C208 208 220 243 295 243H716" stroke="#64dcd4" stroke-width="1.5" opacity=".6"/>
+    <circle cx="104" cy="208" r="6" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M104 308H142C208 308 220 285 295 285H716" stroke="#64dcd4" stroke-width="1.5" opacity=".6"/>
+    <circle cx="104" cy="308" r="6" fill="#a6ffec" stroke="#083f59" stroke-width="3"/>
+  </g>
+  <rect x="277" y="42" width="444" height="276" rx="14" fill="#071f36" stroke="#69e7ed" stroke-opacity=".6" stroke-width="1.5"/>
+  <g transform="translate(294 61)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#a5e1ff"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+  </g>
+  <g transform="translate(294 103)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.71"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.33"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.26"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#a5e1ff"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.48"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.78"/>
+  </g>
+  <g transform="translate(294 145)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#f0fffc"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="#63f8e2"/>
+  </g>
+  <g transform="translate(294 187)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#a5e1ff"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+  </g>
+  <g transform="translate(294 229)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.26"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.78"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.48"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#a5e1ff"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.18"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.71"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.55"/>
+  </g>
+  <g transform="translate(294 271)">
+    <rect x="0" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.78"/>
+    <rect x="52" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.71"/>
+    <rect x="104" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.63"/>
+    <rect x="156" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.55"/>
+    <rect x="208" y="0" width="46" height="28" rx="4" fill="#a5e1ff"/>
+    <rect x="260" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.40"/>
+    <rect x="312" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.33"/>
+    <rect x="364" y="0" width="46" height="28" rx="4" fill="url(#cell)" opacity="0.26"/>
+  </g>
+  <rect x="289" y="140" width="420" height="38" rx="7" fill="none" stroke="#76fbe8" stroke-width="2"/>
+  <rect x="497" y="55" width="56" height="250" rx="7" fill="none" stroke="#b2e5ff" stroke-width="2"/>
+</svg>
