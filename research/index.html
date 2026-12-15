@@ -7,14 +7,14 @@
   <meta name="color-scheme" content="light">
   <meta name="robots" content="index, follow">
   <title>研究合作｜塔聚科技</title>
-  <meta name="description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。">
+  <meta name="description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。本页收录加密流量分类相关论文。">
   <link rel="canonical" href="https://tajuren.cn/research/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="塔聚科技">
   <meta property="og:title" content="研究合作｜塔聚科技">
-  <meta property="og:description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。">
+  <meta property="og:description" content="MESH 网络研究组与北京邮电大学相关科研团队开展校企合作，研究多模态通信、网络与系统效率、网络安全和异构网络融合。本页收录加密流量分类相关论文。">
   <meta property="og:url" content="https://tajuren.cn/research/">
   <meta property="og:image" content="https://tajuren.cn/assets/share-mesh.jpg">
   <meta property="og:image:width" content="1200">
@@ -109,7 +109,10 @@
       <p>设备在不同接入网络和通信标准之间切换时，如何保持身份可信，让原有的访问权限与数据保护要求持续有效？</p>
     </div>
   </div>
-      <div class="actions"><a class="button primary" href="/contact/?topic=research"><svg viewBox="0 0 24 24" class="icon icon-mail" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="2.5"/><path d="m3.4 6 7.2 5.5a2.3 2.3 0 0 0 2.8 0L20.6 6"/></svg>发起研究交流</a></div>
+      <div class="actions">
+        <a class="button primary" href="/contact/?topic=research"><svg viewBox="0 0 24 24" class="icon icon-mail" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.5" width="19.2" height="15" rx="2.5"/><path d="m3.4 6 7.2 5.5a2.3 2.3 0 0 0 2.8 0L20.6 6"/></svg>发起研究交流</a>
+        <a class="button ghost" href="#papers">查看论文<svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      </div>
     </div>
   </section>
   <section class="block">
@@ -124,6 +127,50 @@
           <h3>网络与系统安全<span lang="en">Secure</span></h3><div><h4>谁能加入通话，谁能查看共享内容？</h4><p>参会者的角色和权限可能随时变化。我们关注系统如何确认参与者身份，让语音、画面和文件只在约定的范围内传递。</p></div>
         </article><article>
           <h3>异构网络融合<span lang="en">Heterogeneous</span></h3><div><h4>从 Wi-Fi 切换到移动网络，通话如何继续？</h4><p>从室内走到室外，设备的接入方式和链路质量都会变化。我们研究不同网络之间如何协调切换，尽量减少通话中断。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="block soft" id="papers" aria-labelledby="papers-heading">
+    <div class="shell">
+      <div class="section-heading">
+        <span class="label" aria-hidden="true" lang="en">Selected Papers</span>
+        <h2 id="papers-heading">加密流量分类论文选读</h2>
+      </div>
+      <div class="research-list paper-list">
+        <article id="prototab">
+          <h3>协议结构建模<span>IEEE INFOCOM 2027 已录用</span></h3>
+          <div>
+            <h4 lang="en">ProtoTab: Protocol-Native Tabular Representation Learning for Encrypted Traffic Classification</h4>
+            <p class="authors" lang="en">Sizhe Huang, Shujie Yang, Zan Zhou, Lin Yan, Zitong Li, Changqiao Xu</p>
+            <p>ProtoTab 将网络流表示成一张表，每行对应一个数据包，每列对应一个协议字段。模型结合字段间的关系和数据包到达间隔，无需解密通信内容就能识别应用。</p>
+          </div>
+          <a class="text-link" href="https://arxiv.org/abs/2603.10051" aria-label="arXiv 预印本（ProtoTab）">arXiv 预印本 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article id="sok">
+          <h3>数据集审计<span>2026 年预印本</span></h3>
+          <div>
+            <h4 lang="en">SoK: How Are Flows Labeled? A Lifecycle Audit of Encrypted Traffic Classification Benchmarks</h4>
+            <p class="authors" lang="en">Sizhe Huang, Shujie Yang</p>
+            <p>访问一个网站时，浏览器也可能连接其他服务。对 13 个公开数据集的审计发现，给所有连接打上同一标签可能引入错标，筛选过严又会漏掉目标流量，使评测结果偏高。</p>
+          </div>
+          <a class="text-link" href="https://arxiv.org/abs/2609.02140" aria-label="arXiv 预印本（SoK）">arXiv 预印本 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article id="prototab-edge">
+          <h3>移动端推理<span>研究手稿</span></h3>
+          <div>
+            <h4 lang="en">ProtoTab-Edge: Subspace-Preserving Protocol-Native Tabular Learning for On-Device Encrypted Traffic Classification</h4>
+            <p class="authors" lang="en">Sizhe Huang, Shujie Yang, Zan Zhou, Lin Yan, Zitong Li, Xiangliang Ma, Changqiao Xu</p>
+            <p>ProtoTab-Edge 用分解投影保留各协议字段的特征，只在数据包之间计算注意力。在 iPhone 16 Pro 上，CPU 对单条流的推理耗时为 134 微秒。</p>
+          </div>
+        </article>
+        <article id="biproto">
+          <h3>开放世界识别<span>研究手稿</span></h3>
+          <div>
+            <h4 lang="en">Many Labels, Shared Modes: Bipartite Prototype Learning for Open-World Encrypted Traffic Classification</h4>
+            <p class="authors" lang="en">Sizhe Huang, Jiuhe Chen, Shujie Yang, Detong Kong, Zan Zhou, Xiangliang Ma, Changqiao Xu</p>
+            <p>不同应用共用内容分发网络时，可能产生相似的流量。BiProto 用二部图关联应用与流量模式，对共享模式给出候选应用列表，将不匹配已知模式的流量标为未知。</p>
+          </div>
         </article>
       </div>
     </div>
